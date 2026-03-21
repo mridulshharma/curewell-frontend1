@@ -1,0 +1,318 @@
+/* ============================================================
+   CureWell — Hospital Management System
+   Design: Clean medical aesthetic with deep teal + white
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
+
+/* ── CSS Variables ───────────────────────────────────────── */
+:root {
+  --cw-primary:       #0d5c63;
+  --cw-primary-dark:  #083d42;
+  --cw-primary-light: #e6f4f5;
+  --cw-accent:        #e84855;
+  --cw-accent-hover:  #c73641;
+  --cw-gold:          #c9a84c;
+  --cw-white:         #ffffff;
+  --cw-bg:            #f5f7f8;
+  --cw-card-bg:       #ffffff;
+  --cw-border:        #d8e4e5;
+  --cw-text:          #1a2e30;
+  --cw-text-muted:    #6b8b8e;
+  --cw-shadow:        0 4px 24px rgba(13,92,99,0.10);
+  --cw-shadow-lg:     0 8px 40px rgba(13,92,99,0.16);
+  --cw-radius:        12px;
+  --cw-radius-sm:     8px;
+  --font-display:     'DM Serif Display', Georgia, serif;
+  --font-body:        'DM Sans', system-ui, sans-serif;
+}
+
+/* ── Reset & Base ────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--cw-bg);
+  color: var(--cw-text);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── App Shell ───────────────────────────────────────────── */
+.cw-app  { min-height: 100vh; display: flex; flex-direction: column; }
+.cw-main { flex: 1; padding: 40px 20px 60px; }
+
+/* ── Navbar ──────────────────────────────────────────────── */
+.cw-navbar {
+  background: var(--cw-primary);
+  padding: 0 32px;
+  height: 64px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.cw-brand {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+}
+.brand-cure { color: var(--cw-white); }
+.brand-well { color: var(--cw-gold); }
+
+.cw-nav-link {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.78) !important;
+  padding: 6px 14px !important;
+  border-radius: var(--cw-radius-sm);
+  letter-spacing: 0.02em;
+  transition: background 0.18s, color 0.18s;
+}
+.cw-nav-link:hover,
+.cw-nav-link.active {
+  color: var(--cw-white) !important;
+  background: rgba(255,255,255,0.14);
+}
+
+/* ── Page Container & Cards ──────────────────────────────── */
+.cw-page-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  animation: fadeUp 0.35s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+.cw-card {
+  background: var(--cw-card-bg);
+  border-radius: var(--cw-radius);
+  padding: 36px 40px;
+  box-shadow: var(--cw-shadow);
+  border: 1px solid var(--cw-border);
+}
+
+.cw-card-narrow {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ── Typography ──────────────────────────────────────────── */
+.cw-page-title {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  color: var(--cw-primary);
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--cw-primary-light);
+  letter-spacing: -0.3px;
+}
+
+.cw-subtitle {
+  color: var(--cw-text-muted);
+  font-size: 0.875rem;
+  margin-top: -16px;
+  margin-bottom: 20px;
+}
+
+/* ── Table ───────────────────────────────────────────────── */
+.cw-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.cw-table thead tr {
+  background: var(--cw-primary);
+}
+
+.cw-table thead th {
+  color: var(--cw-white);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  border: none;
+}
+
+.cw-table thead th:first-child { border-radius: var(--cw-radius-sm) 0 0 0; }
+.cw-table thead th:last-child  { border-radius: 0 var(--cw-radius-sm) 0 0; }
+
+.cw-table tbody tr {
+  transition: background 0.15s;
+}
+
+.cw-table tbody tr:hover {
+  background: var(--cw-primary-light);
+}
+
+.cw-table tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--cw-border);
+  vertical-align: middle;
+  font-size: 0.9rem;
+}
+
+/* ── Badge ───────────────────────────────────────────────── */
+.cw-badge {
+  display: inline-block;
+  background: var(--cw-primary-light);
+  color: var(--cw-primary);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(13,92,99,0.18);
+}
+
+/* ── Form Elements ───────────────────────────────────────── */
+.cw-form-group {
+  margin-bottom: 20px;
+}
+
+.cw-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--cw-text);
+  margin-bottom: 6px;
+  letter-spacing: 0.01em;
+}
+
+.cw-hint {
+  font-weight: 400;
+  color: var(--cw-text-muted);
+  font-size: 0.78rem;
+}
+
+.cw-input {
+  border: 1.5px solid var(--cw-border);
+  border-radius: var(--cw-radius-sm);
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--cw-text);
+  transition: border-color 0.18s, box-shadow 0.18s;
+  width: 100%;
+}
+
+.cw-input:focus {
+  outline: none;
+  border-color: var(--cw-primary);
+  box-shadow: 0 0 0 3px rgba(13,92,99,0.12);
+}
+
+.cw-input.is-invalid {
+  border-color: var(--cw-accent);
+}
+
+.cw-input-readonly {
+  background: var(--cw-bg);
+  color: var(--cw-text-muted);
+  cursor: not-allowed;
+}
+
+.invalid-feedback {
+  color: var(--cw-accent);
+  font-size: 0.8rem;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.btn { font-family: var(--font-body); font-weight: 600; border-radius: var(--cw-radius-sm); transition: all 0.18s; }
+
+.cw-btn-primary {
+  background: var(--cw-primary);
+  color: var(--cw-white);
+  border: none;
+  padding: 10px 28px;
+}
+.cw-btn-primary:hover {
+  background: var(--cw-primary-dark);
+  color: var(--cw-white);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(13,92,99,0.25);
+}
+
+.cw-btn-outline {
+  background: transparent;
+  color: var(--cw-primary);
+  border: 1.5px solid var(--cw-primary);
+  padding: 6px 16px;
+}
+.cw-btn-outline:hover {
+  background: var(--cw-primary);
+  color: var(--cw-white);
+}
+
+.cw-btn-danger {
+  background: transparent;
+  color: var(--cw-accent);
+  border: 1.5px solid var(--cw-accent);
+  padding: 6px 16px;
+}
+.cw-btn-danger:hover {
+  background: var(--cw-accent);
+  color: var(--cw-white);
+}
+
+.cw-btn-ghost {
+  background: transparent;
+  color: var(--cw-text-muted);
+  border: 1.5px solid var(--cw-border);
+  padding: 10px 24px;
+}
+.cw-btn-ghost:hover {
+  background: var(--cw-bg);
+  color: var(--cw-text);
+  border-color: var(--cw-text-muted);
+}
+
+/* ── Status Messages ─────────────────────────────────────── */
+.cw-status-msg {
+  padding: 10px 16px;
+  border-radius: var(--cw-radius-sm);
+  font-weight: 500;
+  font-size: 0.88rem;
+  margin-top: 12px;
+}
+.cw-status-success {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #a5d6a7;
+}
+.cw-status-error {
+  background: #fce4ec;
+  color: #c62828;
+  border: 1px solid #ef9a9a;
+}
+
+/* ── Empty State ─────────────────────────────────────────── */
+.cw-empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--cw-text-muted);
+}
+.cw-empty-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .cw-card         { padding: 24px 18px; }
+  .cw-page-title   { font-size: 1.5rem;  }
+  .cw-navbar       { padding: 0 16px;    }
+}
