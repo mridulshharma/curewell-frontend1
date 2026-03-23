@@ -1,4 +1,4 @@
-// src/services/CureWellService.js
+
 import axios from 'axios';
 
 const BASE_URL = 'http://localhost:5000/api';
@@ -8,7 +8,7 @@ const errorHandler = (error) => {
   throw error;
 };
 
-// ── Doctors ────────────────────────────────────
+
 export const getDoctors = () =>
   axios.get(`${BASE_URL}/GetDoctors`).catch(errorHandler);
 

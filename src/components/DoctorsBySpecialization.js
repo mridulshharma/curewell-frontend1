@@ -44,7 +44,7 @@ const DoctorsBySpecialization = () => {
                   <tr key={d.DoctorID}>
                     <td>{d.DoctorID}</td>
                     <td>{d.DoctorName}</td>
-                    <td>{new Date(d.SpecializationDate).toLocaleDateString()}</td>
+                    <td>{d.SpecializationDate ? new Date(d.SpecializationDate).toLocaleDateString('en-IN') : 'N/A'}</td>
                   </tr>
                 ))}
               </tbody>

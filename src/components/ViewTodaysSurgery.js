@@ -1,91 +1,73 @@
-// src/components/ViewTodaysSurgery.js
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { getSurgeriesForToday } from '../services/CureWellService';
 
 const ViewTodaysSurgery = () => {
-  const [surgeryList, setSurgeryList] = useState(null);
-  const [errorMsg,    setErrorMsg]    = useState('');
-  const [showMsgDiv,  setShowMsgDiv]  = useState(false);
+  const [surgeryList, setSurgeryList] = useState([]);
+  const [errorMsg, setErrorMsg] = useState('');
   const navigate = useNavigate();
+  const location = useLocation();
 
-  useEffect(() => { getTodaySurgery(); }, []);
+  useEffect(() => {
+    getTodaySurgery();
+  }, [location]);
 
   const getTodaySurgery = () => {
     getSurgeriesForToday()
       .then(res => {
         setSurgeryList(res.data);
-        setShowMsgDiv(true);
         console.log("Today's Surgery Fetched Successfully");
       })
-      .catch(() => {
-        setSurgeryList(null);
+      .catch(err => {
         setErrorMsg('Some error occurred');
       });
   };
 
   const editSurgery = (surgery) => {
-    navigate(
-      `/update-surgery/${surgery.SurgeryID}/${surgery.SurgeryCategory}/${surgery.SurgeryDate}/${surgery.StartTime}/${surgery.EndTime}/${surgery.DoctorID}`
-    );
+    navigate(`/update-surgery/${surgery.SurgeryID}/${surgery.SurgeryCategory}/${surgery.SurgeryDate}/${surgery.StartTime}/${surgery.EndTime}/${surgery.DoctorID}`);
   };
 
   return (
-    <div className="cw-page-container">
-      <div className="cw-card">
-        <h2 className="cw-page-title">View Today's Surgery</h2>
+    <div>
+      <h3>View Today's Surgery</h3>
 
-        {errorMsg && <div className="alert alert-danger">{errorMsg}</div>}
+      {errorMsg && <div className="alert alert-danger">{errorMsg}</div>}
 
-        {showMsgDiv && surgeryList && surgeryList.length > 0 ? (
-          <div className="table-responsive">
-            <table className="table cw-table">
-              <thead>
-                <tr>
-                  <th>Surgery ID</th>
-                  <th>Doctor ID</th>
-                  <th>Surgery Date</th>
-                  <th>Start Time</th>
-                  <th>End Time</th>
-                  <th>Category</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {surgeryList.map(s => (
-                  <tr key={s.SurgeryID}>
-                    <td>{s.SurgeryID}</td>
-                    <td>{s.DoctorID}</td>
-                    <td>{s.SurgeryDate}</td>
-                    <td>{s.StartTime}</td>
-                    <td>{s.EndTime}</td>
-                    <td><span className="cw-badge">{s.SurgeryCategory}</span></td>
-                    <td>
-                      <button
-                        className="btn cw-btn-outline btn-sm"
-                        onClick={() => editSurgery(s)}
-                      >
-                        Edit Surgery Time
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : (
-          showMsgDiv && !errorMsg && (
-            <div className="cw-empty-state">
-              <div className="cw-empty-icon">🏥</div>
-              <p>No surgeries scheduled for today.</p>
-            </div>
-          )
-        )}
+      {surgeryList.length === 0 && <p>No surgeries today</p>}
 
-        {!surgeryList && !errorMsg && (
-          <p className="text-muted">Loading today's surgeries…</p>
-        )}
-      </div>
+      <table className="table table-bordered">
+        <thead className="table-dark">
+          <tr>
+            <th>Surgery Id</th>
+            <th>Doctor Id</th>
+            <th>Surgery Date</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Surgery Category</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {surgeryList.map((s, index) => (
+            <tr key={index}>
+              <td>{s.SurgeryID}</td>
+              <td>{s.DoctorID}</td>
+              <td>{new Date(s.SurgeryDate).toLocaleDateString('en-IN')}</td>
+              <td>{s.StartTime}</td>
+              <td>{s.EndTime}</td>
+              <td>{s.SurgeryCategory}</td>
+              <td>
+                <button
+                  className="btn btn-primary btn-sm"
+                  onClick={() => editSurgery(s)}
+                >
+                  Edit Surgery Time
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 };
